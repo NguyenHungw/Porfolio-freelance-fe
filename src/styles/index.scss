@@ -1,0 +1,145 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: $font-main;
+    line-height: 1.6;
+    font-weight: 400;
+
+    color-scheme: dark;
+    color: $slate-400;
+    background-color: $bg-dark;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: $bg-dark;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $font-heading;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: -0.02em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: $transition-fast;
+
+    &:hover {
+        color: $primary;
+    }
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+}
+
+// Global Classes
+.text-gradient {
+    background: linear-gradient(135deg, $white 30%, rgba($white, 0.5) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-accent {
+    color: $primary;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.25rem;
+    border-radius: $radius-md;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all $transition-normal;
+    cursor: pointer;
+    border: 1px solid transparent;
+    gap: $spacing-sm;
+
+    &-primary {
+        background-color: $white;
+        color: $bg-dark;
+
+        &:hover {
+            background-color: rgba($white, 0.9);
+            transform: translateY(-1px);
+        }
+    }
+
+    &-secondary {
+        background-color: transparent;
+        border-color: $border-light;
+        color: $white;
+
+        &:hover {
+            background-color: $bg-card;
+            border-color: $border-hover;
+            transform: translateY(-1px);
+        }
+    }
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: $spacing-xl;
+    text-align: center;
+    position: relative;
+    color: $white;
+
+    @include mobile {
+        font-size: 2rem;
+    }
+}
+
+.section {
+    padding: $spacing-2xl * 2 0;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $primary;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: $spacing-md;
+    display: block;
+    text-align: center;
+}

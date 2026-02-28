@@ -1,0 +1,27 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.contact-section {
+    padding: 100px 0;
+    text-align: center;
+
+    .contact-card {
+        @include bento-card;
+        padding: 60px;
+        border-radius: $radius-2xl;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .contact-description {
+        margin-bottom: 40px;
+        color: $slate-400;
+        font-size: 1.1rem;
+    }
+
+    .contact-actions {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+}
